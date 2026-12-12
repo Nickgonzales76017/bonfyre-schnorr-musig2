@@ -9,7 +9,7 @@ on:
 # an Apple-silicon runner. Linux support needs a source build of secp256k1.
 jobs:
   test:
-    runs-on: macos-14
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
 
