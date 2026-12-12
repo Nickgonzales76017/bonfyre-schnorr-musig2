@@ -1,0 +1,22 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# The vendored libsecp256k1.a is an arm64 macOS archive, so this job runs on
+# an Apple-silicon runner. Linux support needs a source build of secp256k1.
+jobs:
+  test:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build
+        working-directory: cmd/BonfyreSchnorr
+        run: make clean && make
+
+      - name: Smoke test
+        working-directory: cmd/BonfyreSchnorr
+        run: ./tests/smoke.sh ./bonfyre-schnorr
