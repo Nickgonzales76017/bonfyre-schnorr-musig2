@@ -1,0 +1,5 @@
+# build outputs
+cmd/BonfyreSchnorr/bonfyre-schnorr
+*.o
+*.a
+*.dSYM/
