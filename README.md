@@ -12,7 +12,9 @@ make
 ./tests/smoke.sh ./bonfyre-schnorr
 ```
 
-Verified standalone on macOS (arm64) as of December 2026. CI wiring in progress.
+CI runs on every push (see badge above).
+
+CI runs on a macOS runner because the vendored `libsecp256k1.a` is an arm64 macOS archive. A Linux path needs a source build of secp256k1.
 
 ## Third-party code
 
