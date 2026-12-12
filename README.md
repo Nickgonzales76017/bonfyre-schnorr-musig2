@@ -1,21 +1,23 @@
 # Bonfyre Schnorr MuSig2
 
-Standalone Schnorr/MuSig2 signing slice with secp256k1 dependency and smoke coverage.
+Schnorr and MuSig2 multisignature implementation over secp256k1, covering single-party signing and multi-party ceremonies with fail-closed negative tests.
 
-## License
+## Build and test
 
-This repository is licensed under the MIT License. See [LICENSE](LICENSE).
+```bash
+cd cmd/BonfyreSchnorr
+make
+./tests/smoke.sh ./bonfyre-schnorr
+```
+
+Verified standalone on macOS (arm64) as of December 2026. CI wiring in progress.
+
+## Third-party code
+
+- Vendored secp256k1 (`vendor/secp256k1-20261209/secp256k1-0.8.0`) remains under its original MIT licensing.
+- `lib/libbonfyre/src/bf_sha256.c` is bundled source used by this slice.
+- Project-authored code in this repository is MIT-licensed (see LICENSE).
 
 ## Provenance
 
-Extracted from the Bonfyre codebase as a standalone public slice for grant review.
-
-## Contents
-
-Source tree root: `cmd/BonfyreSchnorr`
-
-## Quick Validation
-
-```bash
-make -C cmd/BonfyreSchnorr test
-```
+Maintained as a standalone project and extracted from a larger personal codebase so it can be built, tested, and reused independently.
